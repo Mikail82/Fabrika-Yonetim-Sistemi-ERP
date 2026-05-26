@@ -1,0 +1,47 @@
+﻿@page
+@model AkilliFabrikaERP.Pages.Malzemeler.EkleModel
+@{
+    ViewData["Title"] = "Yeni Malzeme Ekle";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">➕ Yeni Malzeme Kaydı</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        
+                        <div class="mb-3">
+                            <label asp-for="YeniMalzeme.MalzemeAdi" class="form-label fw-bold">Malzeme Adı</label>
+                            <input asp-for="YeniMalzeme.MalzemeAdi" class="form-control" placeholder="Örn: Çelik Levha" required />
+                            <span asp-validation-for="YeniMalzeme.MalzemeAdi" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="YeniMalzeme.MevcutMiktar" class="form-label fw-bold">Mevcut Miktar (Adet/Kg)</label>
+                                <input asp-for="YeniMalzeme.MevcutMiktar" type="number" step="0.01" class="form-control" placeholder="0.00" required />
+                                <span asp-validation-for="YeniMalzeme.MevcutMiktar" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="YeniMalzeme.KritikStokSeviyesi" class="form-label fw-bold">Kritik Stok Uyarı Seviyesi</label>
+                                <input asp-for="YeniMalzeme.KritikStokSeviyesi" type="number" step="0.01" class="form-control" placeholder="Örn: 50" required />
+                                <span asp-validation-for="YeniMalzeme.KritikStokSeviyesi" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-page="./Index" class="btn btn-secondary">⬅️ Geri Dön</a>
+                            <button type="submit" class="btn btn-success">💾 Malzemeyi Kaydet</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

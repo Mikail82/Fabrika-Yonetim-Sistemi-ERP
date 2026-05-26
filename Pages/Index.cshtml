@@ -1,0 +1,102 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Ana Sayfa - Yönetim Paneli";
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="fw-bold mb-4">📊 Kurumsal ERP Yönetim Paneli</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase">💰 Toplam Ciro</h6>
+                    <h3 class="fw-bold">@Model.ToplamCiro.ToString("N2") ₺</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white shadow">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase">📈 Toplam Kar</h6>
+                    <h3 class="fw-bold">@Model.ToplamKar.ToString("N2") ₺</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase">📦 Satılan Ürün</h6>
+                    <h3 class="fw-bold">@Model.ToplamSatilanUrun Adet</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-secondary text-white shadow">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase">👥 Müşteri / Ürün</h6>
+                    <h3 class="fw-bold">@Model.ToplamMusteri / @Model.ToplamUrun</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-7 mb-4">
+            <div class="card border-danger shadow-sm h-100">
+                <div class="card-header bg-danger text-white fw-bold">⚠️ Acil Tedarik Gereken Malzemeler</div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Malzeme Adı</th>
+                                <th>Mevcut</th>
+                                <th>Kritik Eşik</th>
+                                <th>Fark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.KritikMalzemeler)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@item.MalzemeAdi</td>
+                                    <td class="text-danger fw-bold">@item.MevcutMiktar</td>
+                                    <td>@item.KritikStokSeviyesi</td>
+                                    <td><span class="badge bg-danger">@(item.KritikStokSeviyesi - item.MevcutMiktar) eksik</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-dark text-white fw-bold">👤 Sistem Yetkilileri (Personel)</div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>Departman</th>
+                                <th>Rol</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model.Kullanicilar)
+                            {
+                                <tr>
+                                    <td>@user.AdSoyad</td>
+                                    <td>@user.Departman</td>
+                                    <td><span class="badge bg-secondary">@user.Rol</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

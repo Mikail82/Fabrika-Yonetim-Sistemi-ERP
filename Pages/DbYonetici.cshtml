@@ -1,0 +1,114 @@
+﻿@page
+@model AkilliFabrikaERP.Pages.DbYoneticiModel
+@{
+    ViewData["Title"] = "SQL Veritabanı Yöneticisi";
+}
+
+<div class="container-fluid mt-2">
+    <div class="row">
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm border-secondary mb-3">
+                <div class="card-header bg-dark text-white fw-bold">
+                    🗄️ SQL Server Tabloları
+                </div>
+                <div class="list-group list-group-flush small">
+                    @if (Model.TabloKayitSayilari != null && Model.TabloKayitSayilari.Any())
+                    {
+                        foreach (var tablo in Model.TabloKayitSayilari)
+                        {
+                            <div class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                                <div>
+                                    <span class="text-warning fw-bold">🔹</span>
+                                    <code class="text-dark fw-bold">@tablo.Key</code>
+                                </div>
+                                <span class="badge bg-secondary rounded-pill">@tablo.Value satır</span>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <form method="post">
+                <div class="card shadow-sm border-danger mb-3">
+                    <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">⌨️ Canlı SQL Sorgu Editörü (SQL Server Management Simulator)</h5>
+                        @if (Model.GecenSureMs > 0)
+                        {
+                            <span class="badge bg-light text-dark">Hız: @Model.GecenSureMs ms</span>
+                        }
+                    </div>
+                    <div class="card-body p-2 bg-dark">
+                        <textarea asp-for="SqlSorgusu" class="form-control bg-black text-warning font-monospace p-3"
+                                  rows="8" style="font-family: 'Consolas', monospace; font-size: 14px; border: none; outline: none; resize: vertical; line-height: 1.5;"></textarea>
+                    </div>
+                    <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">ℹ️ Ham SQL sorgularını yazıp direkt test edebilirsiniz.</span>
+                        <button type="submit" class="btn btn-danger fw-bold px-4">▶ Sorguyu Çalıştır (Execute)</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white fw-bold">
+                    📋 Sorgu Çıktı Sonuçları
+                </div>
+                <div class="card-body p-0 bg-light" style="max-height: 400px; overflow-y: auto;">
+                    
+                    @if (!string.IsNullOrEmpty(Model.HataMesaji))
+                    {
+                        <div class="alert alert-danger m-3 font-monospace small" role="alert">
+                            <strong>❌ SQL Hatası Yakalandı:</strong><br />
+                            @Model.HataMesaji
+                        </div>
+                    }
+                    else if (Model.Kolonlar != null && Model.Kolonlar.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover table-bordered mb-0 small text-nowrap">
+                                <thead class="table-dark">
+                                    <tr>
+                                        @foreach (var kolon in Model.Kolonlar)
+                                        {
+                                            <th>@kolon</th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var satir in Model.Satirlar)
+                                    {
+                                        <tr>
+                                            @foreach (var deger in satir)
+                                            {
+                                                <td>
+                                                    @if (deger == null || deger == DBNull.Value)
+                                                    {
+                                                        <span class="text-muted italic">NULL</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        @deger.ToString()
+                                                    }
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted p-5 small">
+                            Bir SQL sorgusu yazın ve yukarıdaki butona tıklayın.
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

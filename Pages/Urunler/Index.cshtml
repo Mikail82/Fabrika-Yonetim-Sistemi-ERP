@@ -1,0 +1,35 @@
+﻿@page
+@model AkilliFabrikaERP.Pages.Urunler.IndexModel
+@{
+    ViewData["Title"] = "Ürün Kataloğu";
+}
+<div class="container mt-4">
+    <h3 class="fw-bold mb-3">⚙️ Üretilen Ürün Kataloğu</h3>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ürün Kodu</th>
+                        <th>Ürün Adı</th>
+                        <th>Fabrika Üretim Maliyeti</th>
+                        <th>Piyasa Satış Fiyatı</th>
+                        <th>Birim Başına Net Kâr</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var urun in Model.UrunListesi)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">@urun.UrunKodu</td>
+                            <td>@urun.UrunAdi</td>
+                            <td class="text-danger">@urun.UretimMaliyeti.ToString("N2") ₺</td>
+                            <td class="text-success fw-bold">@urun.SatisFiyati.ToString("N2") ₺</td>
+                            <td class="fw-bold text-info">@((urun.SatisFiyati - urun.UretimMaliyeti).ToString("N2")) ₺</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

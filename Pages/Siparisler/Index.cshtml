@@ -1,0 +1,36 @@
+﻿@page
+@model AkilliFabrikaERP.Pages.Siparisler.IndexModel
+@{
+    ViewData["Title"] = "Sipariş Geçmişi";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold m-0">📜 Alınan Sipariş Geçmişi</h3>
+        <a asp-page="./Ekle" class="btn btn-primary fw-bold">🛒 Yeni Sipariş Girişi</a>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Sipariş ID</th>
+                        <th>Müşteri Kurum</th>
+                        <th>Sipariş Tarihi</th>
+                        <th>Toplam Fatura Tutarı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var siparis in Model.SiparisListesi)
+                    {
+                        <tr>
+                            <td>#00@siparis.Id</td>
+                            <td class="fw-bold">@siparis.Musteri.AdSoyad</td>
+                            <td>@siparis.SiparisTarihi.ToString("dd.MM.yyyy")</td>
+                            <td class="text-success fw-bold">@siparis.ToplamTutar.ToString("N2") ₺</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

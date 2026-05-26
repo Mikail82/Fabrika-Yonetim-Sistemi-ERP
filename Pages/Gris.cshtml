@@ -1,0 +1,38 @@
+﻿@page
+@model AkilliFabrikaERP.Pages.GrisModel
+@{
+    Layout = null; // Menüler bu ekranda görünmesin diye kapatıyoruz
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Akıllı Fabrika ERP - Giriş</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light d-flex align-items-center" style="height: 100vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow border-0">
+                    <div class="card-body p-5 text-center">
+                        <h2 class="fw-bold text-primary mb-2">🏭 Fabrika ERP</h2>
+                        <p class="text-muted small mb-4">Kurumsal Yönetim Sistemine Giriş</p>
+                        <form method="post">
+                            <div class="mb-3 text-start">
+                                <label class="form-label text-secondary small fw-bold">E-Posta Adresi</label>
+                                <input type="email" class="form-control" value="admin@fabrika.com" required>
+                            </div>
+                            <div class="mb-4 text-start">
+                                <label class="form-label text-secondary small fw-bold">Şifre</label>
+                                <input type="password" class="form-control" value="123456" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Sisteme Giriş Yap</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

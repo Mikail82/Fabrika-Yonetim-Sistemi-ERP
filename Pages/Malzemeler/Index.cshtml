@@ -1,0 +1,58 @@
+﻿@page
+@model AkilliFabrikaERP.Pages.Malzemeler.IndexModel
+@{
+    ViewData["Title"] = "Malzeme Deposu";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>📦 Malzeme Deposu</h2>
+        <a asp-page="./Ekle" class="btn btn-success">➕ Yeni Malzeme Ekle</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Malzeme Adı</th>
+                        <th>Mevcut Miktar</th>
+                        <th>Kritik Stok Seviyesi</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.MalzemeListesi != null && Model.MalzemeListesi.Any())
+                    {
+                        foreach (var item in Model.MalzemeListesi)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.MalzemeAdi</td>
+                                <td>@item.MevcutMiktar</td>
+                                <td>@item.KritikStokSeviyesi</td>
+                                <td>
+                                    @if (item.MevcutMiktar <= item.KritikStokSeviyesi)
+                                    {
+                                        <span class="badge bg-danger">Kritik Seviye!</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Stok Yeterli</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">Henüz hiç malzeme eklenmemiş.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
